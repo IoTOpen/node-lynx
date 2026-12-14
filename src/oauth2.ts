@@ -1,11 +1,13 @@
 import type { LynxClient } from './client';
 import type { OKResponse } from './types';
 import type { User } from './user';
-import { Endpoints } from './util';
+import { Endpoints, HTTPError } from './util';
 
 export interface EmptyOAuth2Client {
     name: string
     trusted: boolean
+    /** Public clients cannot keep a secret, for example MCP clients and desktop apps. They must use PKCE. */
+    public: boolean
     allowed_scopes: string[]
     icon_uri: string
     tos_uri: string
@@ -20,6 +22,17 @@ export type OAuth2Client = EmptyOAuth2Client & {
     client_secret?: string
     created: number
     updated: number
+}
+
+/** The parts of a client that any signed-in user may read, for example to show it on a consent page. */
+export interface OAuth2PublicClient {
+    id: string
+    name: string
+    trusted: boolean
+    icon_uri: string
+    tos_uri: string
+    policy_uri: string
+    redirect_uris: string[]
 }
 
 export interface OAuth2Scope {
@@ -55,6 +68,33 @@ export function GetIDTokenAlgorithms(this: LynxClient) {
 export function GetOAuth2Client(this: LynxClient, id: string) {
     return this.requestJson<OAuth2Client>(
         `${Endpoints.OAuth2Admin}/client/${id}`);
+}
+
+/**
+ * Reads the public parts of a client. Unlike getOAuth2Client, any signed-in user may call it.
+ * Lynx API versions without this endpoint answer 404, and the client is then read through
+ * the admin endpoint instead.
+ */
+export async function GetOAuth2PublicClient(this: LynxClient, id: string): Promise<OAuth2PublicClient> {
+    try {
+        return await this.requestJson<OAuth2PublicClient>(
+            `${Endpoints.OAuth2}/client/${encodeURIComponent(id)}`);
+    } catch (e) {
+        if (!(e instanceof HTTPError) || e.status !== 404) {
+            throw e;
+        }
+    }
+    const client = await this.requestJson<OAuth2Client>(
+        `${Endpoints.OAuth2Admin}/client/${encodeURIComponent(id)}`);
+    return {
+        id: client.id,
+        name: client.name,
+        trusted: client.trusted,
+        icon_uri: client.icon_uri,
+        tos_uri: client.tos_uri,
+        policy_uri: client.policy_uri,
+        redirect_uris: client.redirect_uris,
+    };
 }
 
 export function CreateOAuth2Client(this: LynxClient, client: EmptyOAuth2Client) {

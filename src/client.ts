@@ -103,7 +103,7 @@ import {
     CreateOAuth2Client,
     DeleteOAuth2Client, DeleteUserOAuth2Consent, GetIDTokenAlgorithms,
     GetOAuth2Client,
-    GetOAuth2Clients, GetOAuth2Scopes, GetUserOAuth2Consents,
+    GetOAuth2Clients, GetOAuth2PublicClient, GetOAuth2Scopes, GetUserOAuth2Consents,
     UpdateOAuth2Client
 } from './oauth2';
 import {
@@ -336,6 +336,7 @@ export class LynxClient {
     deleteOAuth2Client = DeleteOAuth2Client;
     getOAuth2Clients = GetOAuth2Clients;
     getOAuth2Client = GetOAuth2Client;
+    getOAuth2PublicClient = GetOAuth2PublicClient;
     createOAuth2Client = CreateOAuth2Client;
     updateOAuth2Client = UpdateOAuth2Client;
     getOAuth2Scopes = GetOAuth2Scopes;
