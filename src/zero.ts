@@ -258,6 +258,7 @@ const oauth2Client = {
     tos_uri: '',
     policy_uri: '',
     redirect_uris: [],
+    allowed_resources: [],
     id_token_alg: '',
     kid: '',
     created: 0,
@@ -283,6 +284,7 @@ const emptyOAuth2Client = {
     tos_uri: '',
     policy_uri: '',
     redirect_uris: [],
+    allowed_resources: [],
     id_token_alg: '',
     kid: ''
 };

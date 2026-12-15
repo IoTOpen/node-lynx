@@ -91,5 +91,22 @@ describe('UpdateOAuth2Client', () => {
         expect(options?.method).toBe('PUT');
         expect(JSON.parse(String(options?.body))).toMatchObject({ public: true });
     });
+
+    it('sends the allowed resources', async () => {
+        const fetchMock = vi.fn(async (_input: RequestInfo | URL, options?: RequestInit) => jsonResponse(JSON.parse(String(options?.body))));
+        vi.stubGlobal('fetch', fetchMock);
+        const client = new LynxClient(baseUrl, 'api-token');
+
+        await client.updateOAuth2Client({ ...zero.getOAuth2Client(), id: 'c', allowed_resources: ['https://mcp.example.com/mcp'] });
+
+        const [, options] = fetchMock.mock.calls[0] ?? [];
+        expect(JSON.parse(String(options?.body))).toMatchObject({ allowed_resources: ['https://mcp.example.com/mcp'] });
+    });
 });
 
+describe('zero OAuth2 clients', () => {
+    it('start without allowed resources', () => {
+        expect(zero.getEmptyOAuth2Client().allowed_resources).toEqual([]);
+        expect(zero.getOAuth2Client().allowed_resources).toEqual([]);
+    });
+});

@@ -13,6 +13,12 @@ export interface EmptyOAuth2Client {
     tos_uri: string
     policy_uri: string
     redirect_uris: string[]
+    /**
+     * Resources (RFC 8707), such as MCP server URLs, that the client may request tokens for.
+     * A client without any may not request a resource. Missing on Lynx API versions without
+     * the field; leave it out of an update to keep the stored list.
+     */
+    allowed_resources?: string[]
     id_token_alg: string
     kid: string
 }
