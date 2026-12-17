@@ -54,7 +54,7 @@ export type {
     NotificationOutput,
     NotificationOutputExecutor,
 } from './notification';
-export type { ConsentAcceptResponse, EmptyOAuth2Client, OAuth2Client, OAuth2Consent, OAuth2Scope } from './oauth2';
+export type { ConsentAcceptResponse, EmptyOAuth2Client, OAuth2Client, OAuth2Consent, OAuth2PublicClient, OAuth2Scope } from './oauth2';
 export type {
     EmptyOrganization,
     MinimalOrg,

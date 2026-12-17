@@ -9,7 +9,7 @@ import type {
     EmptyNotificationMessage, EmptyNotificationOutput, EmptyNotificationOutputExecutor,
     NotificationMessage, NotificationOutput, NotificationOutputExecutor
 } from './notification';
-import type { EmptyOAuth2Client, OAuth2Client } from './oauth2';
+import type { EmptyOAuth2Client, OAuth2Client, OAuth2PublicClient } from './oauth2';
 import type { EmptyOrganization, Organization, OrganizationSimple } from './organization';
 import type { EmptyRole, Role } from './role';
 import type { EmptySchedule, Schedule } from './schedule';
@@ -252,25 +252,39 @@ const oauth2Client = {
     client_secret: '',
     name: '',
     trusted: false,
+    public: false,
     allowed_scopes: [],
     icon_uri: '',
     tos_uri: '',
     policy_uri: '',
     redirect_uris: [],
+    allowed_resources: [],
     id_token_alg: '',
     kid: '',
     created: 0,
     updated: 0
 };
 
+const oauth2PublicClient = {
+    id: '',
+    name: '',
+    trusted: false,
+    icon_uri: '',
+    tos_uri: '',
+    policy_uri: '',
+    redirect_uris: []
+};
+
 const emptyOAuth2Client = {
     name: '',
     trusted: false,
+    public: false,
     allowed_scopes: [],
     icon_uri: '',
     tos_uri: '',
     policy_uri: '',
     redirect_uris: [],
+    allowed_resources: [],
     id_token_alg: '',
     kid: ''
 };
@@ -313,4 +327,5 @@ export const zero = {
     getUser: (): User => clone({ ...user, ...emptyWithMeta, ...emptyIdentifier }),
     getOAuth2Client: (): OAuth2Client => clone({ ...oauth2Client }),
     getEmptyOAuth2Client: (): EmptyOAuth2Client => clone({ ...emptyOAuth2Client }),
+    getOAuth2PublicClient: (): OAuth2PublicClient => clone({ ...oauth2PublicClient }),
 };

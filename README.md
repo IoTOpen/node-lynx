@@ -14,6 +14,8 @@ organizations, users, files, edge apps, notifications, OAuth2, and other Lynx re
 
 ## Installation
 
+Latest version: [2.6.4 on npm](https://www.npmjs.com/package/@iotopen/node-lynx).
+
 ```bash
 npm install @iotopen/node-lynx
 ```
